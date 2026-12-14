@@ -3,3 +3,4 @@ __pycache__/
 .DS_Store
 data14/raster/
 data14/buildings/
+data14/population/

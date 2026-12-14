@@ -1,7 +1,7 @@
 {
  "walk_minutes": 15,
  "walk_radius_m": 1200,
- "population": 489101,
+ "population": 485489,
  "population_year": 1395,
  "population_source": "داده‌نمای شهرداری تهران، data.tehran.ir",
  "population_note": "جمعیت هر محله از جدول رسمی شهرداری گرفته و به نسبت هم‌پوشانی به محله‌های OSM توزیع شد.",
@@ -28,7 +28,7 @@
   "daily": {
    "label": "خرید روزانه",
    "total": 149,
-   "per_1000": 0.3
+   "per_1000": 0.31
   },
   "safety": {
    "label": "اداری و ایمنی",

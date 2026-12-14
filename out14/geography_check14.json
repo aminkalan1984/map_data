@@ -1,0 +1,228 @@
+{
+ "official_mahalle": 21,
+ "osm_mahalle": 25,
+ "crosswalk_rows": 25,
+ "crosswalk_exact_matches": 9,
+ "share_definition": "share_of_osm_area_pct = 100 * overlap area / OSM mahalle area",
+ "crosswalk_low_share": [
+  {
+   "osm_mahalle": "شاهین",
+   "official_mahalle": "دولاب",
+   "share_of_osm_area_pct": 41.6
+  },
+  {
+   "osm_mahalle": "قصر فیروزه ۲",
+   "official_mahalle": "قصرفیروزه",
+   "share_of_osm_area_pct": 1.7
+  }
+ ],
+ "access_rows_annotated": 25,
+ "outputs": [
+  {
+   "file": "region14_access.csv",
+   "rows": 25,
+   "geography": "osm_or_raw",
+   "matches_official": false
+  },
+  {
+   "file": "region14_access_official.csv",
+   "rows": 21,
+   "geography": "official21",
+   "matches_official": true
+  },
+  {
+   "file": "region14_building_stock.csv",
+   "rows": 21,
+   "geography": "official21",
+   "matches_official": true
+  },
+  {
+   "file": "region14_corridor_hotspots.csv",
+   "rows": 8,
+   "geography": "osm_or_raw",
+   "matches_official": false
+  },
+  {
+   "file": "region14_corridors.csv",
+   "rows": 7,
+   "geography": "osm_or_raw",
+   "matches_official": false
+  },
+  {
+   "file": "region14_coverage_mahalle.csv",
+   "rows": 25,
+   "geography": "osm_or_raw",
+   "matches_official": false
+  },
+  {
+   "file": "region14_culture_trust.csv",
+   "rows": 21,
+   "geography": "official21",
+   "matches_official": true
+  },
+  {
+   "file": "region14_density.csv",
+   "rows": 21,
+   "geography": "official21",
+   "matches_official": true
+  },
+  {
+   "file": "region14_environment.csv",
+   "rows": 21,
+   "geography": "official21",
+   "matches_official": true
+  },
+  {
+   "file": "region14_green.csv",
+   "rows": 21,
+   "geography": "official21",
+   "matches_official": true
+  },
+  {
+   "file": "region14_hazard.csv",
+   "rows": 21,
+   "geography": "official21",
+   "matches_official": true
+  },
+  {
+   "file": "region14_heat_island.csv",
+   "rows": 21,
+   "geography": "official21",
+   "matches_official": true
+  },
+  {
+   "file": "region14_landuse_mix.csv",
+   "rows": 21,
+   "geography": "official21",
+   "matches_official": true
+  },
+  {
+   "file": "region14_livability.csv",
+   "rows": 21,
+   "geography": "official21",
+   "matches_official": true
+  },
+  {
+   "file": "region14_livability_components.csv",
+   "rows": 21,
+   "geography": "official21",
+   "matches_official": true
+  },
+  {
+   "file": "region14_places_all.csv",
+   "rows": 25,
+   "geography": "osm_or_raw",
+   "matches_official": false
+  },
+  {
+   "file": "region14_places_excluded.csv",
+   "rows": 25,
+   "geography": "osm_or_raw",
+   "matches_official": false
+  },
+  {
+   "file": "region14_pois.csv",
+   "rows": 25,
+   "geography": "osm_or_raw",
+   "matches_official": false
+  },
+  {
+   "file": "region14_pois_raw.csv",
+   "rows": 25,
+   "geography": "osm_or_raw",
+   "matches_official": false
+  },
+  {
+   "file": "region14_population.csv",
+   "rows": 25,
+   "geography": "osm_or_raw",
+   "matches_official": false
+  },
+  {
+   "file": "region14_population_area_old.csv",
+   "rows": 25,
+   "geography": "osm_or_raw",
+   "matches_official": false
+  },
+  {
+   "file": "region14_population_grid.csv",
+   "rows": 21,
+   "geography": "official21",
+   "matches_official": true
+  },
+  {
+   "file": "region14_population_official.csv",
+   "rows": 21,
+   "geography": "official21",
+   "matches_official": true
+  },
+  {
+   "file": "region14_quality.csv",
+   "rows": 21,
+   "geography": "official21",
+   "matches_official": true
+  },
+  {
+   "file": "region14_rank_stability.csv",
+   "rows": 21,
+   "geography": "official21",
+   "matches_official": true
+  },
+  {
+   "file": "region14_rank_stability_culture.csv",
+   "rows": 21,
+   "geography": "official21",
+   "matches_official": true
+  },
+  {
+   "file": "region14_services.csv",
+   "rows": 21,
+   "geography": "official21",
+   "matches_official": true
+  },
+  {
+   "file": "region14_social.csv",
+   "rows": 21,
+   "geography": "official21",
+   "matches_official": true
+  },
+  {
+   "file": "region14_street_quality.csv",
+   "rows": 21,
+   "geography": "official21",
+   "matches_official": true
+  },
+  {
+   "file": "region14_transit_detail.csv",
+   "rows": 21,
+   "geography": "official21",
+   "matches_official": true
+  },
+  {
+   "file": "region14_transit_gtfs.csv",
+   "rows": 21,
+   "geography": "official21",
+   "matches_official": true
+  },
+  {
+   "file": "region14_typology.csv",
+   "rows": 21,
+   "geography": "official21",
+   "matches_official": true
+  },
+  {
+   "file": "region14_walk_mahalle.csv",
+   "rows": 21,
+   "geography": "official21",
+   "matches_official": true
+  },
+  {
+   "file": "region14_walkability.csv",
+   "rows": 21,
+   "geography": "official21",
+   "matches_official": true
+  }
+ ],
+ "drift": [],
+ "note": "region14_access.csv keeps the 25 OSM mahalles but now carries the official_mahalle column.  Join scored outputs on the official 21 names only.  mahalle_crosswalk.csv maps one geography to the other."
+}

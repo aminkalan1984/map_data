@@ -1,0 +1,127 @@
+{
+ "source": "ESA CCI land surface temperature, MODIS Terra, L3C, 0.01 deg",
+ "month": "2018-08",
+ "product_version": "v3.00",
+ "mahalle_count": 21,
+ "population": 489101,
+ "district_lst_mean_c": 44.65,
+ "district_lst_min_c": 43.07,
+ "district_lst_max_c": 47.27,
+ "cells_in_district": 23,
+ "cell_size_deg": 0.01,
+ "worst_uhi": [
+  {
+   "mahalle": "قصرفیروزه",
+   "area_km2": 7.343,
+   "population": 11350,
+   "lst_cells": 10,
+   "lst_mean_c": 45.79,
+   "lst_min_c": 44.37,
+   "lst_max_c": 47.27,
+   "uhi_intensity_c": 2.72,
+   "above_district_mean_c": 1.14
+  },
+  {
+   "mahalle": "شهدای گمنام",
+   "area_km2": 1.136,
+   "population": 28570,
+   "lst_cells": 2,
+   "lst_mean_c": 44.99,
+   "lst_min_c": 43.88,
+   "lst_max_c": 46.1,
+   "uhi_intensity_c": 1.92,
+   "above_district_mean_c": 0.34
+  },
+  {
+   "mahalle": "شیوا",
+   "area_km2": 0.545,
+   "population": 24870,
+   "lst_cells": 1,
+   "lst_mean_c": 44.0,
+   "lst_min_c": 44.0,
+   "lst_max_c": 44.0,
+   "uhi_intensity_c": 0.93,
+   "above_district_mean_c": -0.65
+  },
+  {
+   "mahalle": "جوادیه",
+   "area_km2": 0.502,
+   "population": 24682,
+   "lst_cells": 1,
+   "lst_mean_c": 44.0,
+   "lst_min_c": 44.0,
+   "lst_max_c": 44.0,
+   "uhi_intensity_c": 0.93,
+   "above_district_mean_c": -0.65
+  },
+  {
+   "mahalle": "شکوفه",
+   "area_km2": 0.623,
+   "population": 22317,
+   "lst_cells": 1,
+   "lst_mean_c": 43.73,
+   "lst_min_c": 43.73,
+   "lst_max_c": 43.73,
+   "uhi_intensity_c": 0.66,
+   "above_district_mean_c": -0.92
+  }
+ ],
+ "coolest": [
+  {
+   "mahalle": "پرستار",
+   "area_km2": 1.192,
+   "population": 41127,
+   "lst_cells": 1,
+   "lst_mean_c": 43.07,
+   "lst_min_c": 43.07,
+   "lst_max_c": 43.07,
+   "uhi_intensity_c": 0.0,
+   "above_district_mean_c": -1.58
+  },
+  {
+   "mahalle": "ابوذر",
+   "area_km2": 1.031,
+   "population": 37422,
+   "lst_cells": 1,
+   "lst_mean_c": 43.07,
+   "lst_min_c": 43.07,
+   "lst_max_c": 43.07,
+   "uhi_intensity_c": 0.0,
+   "above_district_mean_c": -1.58
+  },
+  {
+   "mahalle": "شاهد",
+   "area_km2": 0.779,
+   "population": 18256,
+   "lst_cells": 1,
+   "lst_mean_c": 43.12,
+   "lst_min_c": 43.12,
+   "lst_max_c": 43.12,
+   "uhi_intensity_c": 0.05,
+   "above_district_mean_c": -1.53
+  },
+  {
+   "mahalle": "حسین آباد دولاب",
+   "area_km2": 1.679,
+   "population": 23985,
+   "lst_cells": 2,
+   "lst_mean_c": 43.42,
+   "lst_min_c": 43.27,
+   "lst_max_c": 43.58,
+   "uhi_intensity_c": 0.35,
+   "above_district_mean_c": -1.23
+  },
+  {
+   "mahalle": "دولاب",
+   "area_km2": 0.634,
+   "population": 25474,
+   "lst_cells": 1,
+   "lst_mean_c": 43.58,
+   "lst_min_c": 43.58,
+   "lst_max_c": 43.58,
+   "uhi_intensity_c": 0.51,
+   "above_district_mean_c": -1.07
+  }
+ ],
+ "note": "LST is the monthly composite for August 2018 from MODIS Terra via CEDA OPeNDAP. Values are degrees Celsius (raw*0.01). Resolution is about 1 km, so mahalle differences are coarse. Cloud gaps are filled by the product."
+}

@@ -1,0 +1,167 @@
+{
+ "iterations": 2000,
+ "weight_jitter_sigma": 0.35,
+ "note": "Each iteration multiplies every weight by exp(N(0,sigma)), renormalises, and re-ranks.  p_within_2_pct near 100 means the rank is robust.  Low values mean the rank is noise.",
+ "livability_most_stable": [
+  {
+   "mahalle": "تاکسیرانی",
+   "mean_rank": 1.0,
+   "sd_rank": 0.18,
+   "min_rank": 1,
+   "max_rank": 3,
+   "p_top5_pct": 100.0,
+   "p_bottom5_pct": 0.0,
+   "p_within_2_pct": 100.0
+  },
+  {
+   "mahalle": "شکوفه",
+   "mean_rank": 3.1,
+   "sd_rank": 1.09,
+   "min_rank": 1,
+   "max_rank": 7,
+   "p_top5_pct": 95.2,
+   "p_bottom5_pct": 0.0,
+   "p_within_2_pct": 94.8
+  },
+  {
+   "mahalle": "چهارصددستگاه",
+   "mean_rank": 3.1,
+   "sd_rank": 1.33,
+   "min_rank": 1,
+   "max_rank": 7,
+   "p_top5_pct": 92.2,
+   "p_bottom5_pct": 0.0,
+   "p_within_2_pct": 91.8
+  },
+  {
+   "mahalle": "صاحب الزمان",
+   "mean_rank": 3.6,
+   "sd_rank": 0.85,
+   "min_rank": 2,
+   "max_rank": 7,
+   "p_top5_pct": 99.6,
+   "p_bottom5_pct": 0.0,
+   "p_within_2_pct": 99.6
+  },
+  {
+   "mahalle": "شاهد",
+   "mean_rank": 5.1,
+   "sd_rank": 0.68,
+   "min_rank": 2,
+   "max_rank": 7,
+   "p_top5_pct": 81.2,
+   "p_bottom5_pct": 0.0,
+   "p_within_2_pct": 97.2
+  }
+ ],
+ "livability_least_stable": [
+  {
+   "mahalle": "پرستار",
+   "mean_rank": 12.9,
+   "sd_rank": 2.72,
+   "min_rank": 6,
+   "max_rank": 19,
+   "p_top5_pct": 0.0,
+   "p_bottom5_pct": 7.8,
+   "p_within_2_pct": 45.6
+  },
+  {
+   "mahalle": "سرآسیاب دولاب",
+   "mean_rank": 13.5,
+   "sd_rank": 2.85,
+   "min_rank": 6,
+   "max_rank": 21,
+   "p_top5_pct": 0.0,
+   "p_bottom5_pct": 18.5,
+   "p_within_2_pct": 46.7
+  },
+  {
+   "mahalle": "شهدای گمنام",
+   "mean_rank": 14.8,
+   "sd_rank": 2.62,
+   "min_rank": 7,
+   "max_rank": 21,
+   "p_top5_pct": 0.0,
+   "p_bottom5_pct": 26.2,
+   "p_within_2_pct": 51.1
+  },
+  {
+   "mahalle": "قصرفیروزه",
+   "mean_rank": 7.8,
+   "sd_rank": 4.13,
+   "min_rank": 1,
+   "max_rank": 21,
+   "p_top5_pct": 21.1,
+   "p_bottom5_pct": 5.8,
+   "p_within_2_pct": 56.7
+  },
+  {
+   "mahalle": "شیوا",
+   "mean_rank": 10.8,
+   "sd_rank": 2.27,
+   "min_rank": 6,
+   "max_rank": 19,
+   "p_top5_pct": 0.0,
+   "p_bottom5_pct": 1.2,
+   "p_within_2_pct": 67.5
+  }
+ ],
+ "culture_trust_columns": [
+  "trust_score_available",
+  "belonging_score_available",
+  "identity_score_available",
+  "culture_experience_score_available"
+ ],
+ "culture_trust_most_stable": [
+  {
+   "mahalle": "تاکسیرانی",
+   "mean_rank": 1.2,
+   "sd_rank": 0.36,
+   "min_rank": 1,
+   "max_rank": 2,
+   "p_top5_pct": 100.0,
+   "p_bottom5_pct": 0.0,
+   "p_within_2_pct": 100.0
+  },
+  {
+   "mahalle": "شاهد",
+   "mean_rank": 2.1,
+   "sd_rank": 0.73,
+   "min_rank": 1,
+   "max_rank": 6,
+   "p_top5_pct": 99.8,
+   "p_bottom5_pct": 0.0,
+   "p_within_2_pct": 99.6
+  },
+  {
+   "mahalle": "حسین آباد دولاب",
+   "mean_rank": 3.4,
+   "sd_rank": 0.84,
+   "min_rank": 2,
+   "max_rank": 6,
+   "p_top5_pct": 100.0,
+   "p_bottom5_pct": 0.0,
+   "p_within_2_pct": 100.0
+  },
+  {
+   "mahalle": "چهارصددستگاه",
+   "mean_rank": 4.0,
+   "sd_rank": 0.94,
+   "min_rank": 3,
+   "max_rank": 6,
+   "p_top5_pct": 95.5,
+   "p_bottom5_pct": 0.0,
+   "p_within_2_pct": 95.5
+  },
+  {
+   "mahalle": "صاحب الزمان",
+   "mean_rank": 5.1,
+   "sd_rank": 1.08,
+   "min_rank": 2,
+   "max_rank": 8,
+   "p_top5_pct": 53.5,
+   "p_bottom5_pct": 0.0,
+   "p_within_2_pct": 92.8
+  }
+ ]
+}

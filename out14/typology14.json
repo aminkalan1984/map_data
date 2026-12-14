@@ -1,0 +1,140 @@
+{
+ "mahalle_count": 21,
+ "features": [
+  "pop_density",
+  "walk_score",
+  "green_m2_person",
+  "service_gap",
+  "vulnerability",
+  "small_units",
+  "landuse_mix",
+  "lit_roads",
+  "metro_800m"
+ ],
+ "chosen_k": 4,
+ "silhouette": 0.246,
+ "silhouette_by_k": [
+  {
+   "k": 3,
+   "silhouette": 0.306,
+   "sizes": [
+    14,
+    4,
+    3
+   ]
+  },
+  {
+   "k": 4,
+   "silhouette": 0.246,
+   "sizes": [
+    3,
+    3,
+    9,
+    6
+   ]
+  },
+  {
+   "k": 5,
+   "silhouette": 0.223,
+   "sizes": [
+    5,
+    5,
+    3,
+    5,
+    3
+   ]
+  }
+ ],
+ "clusters": {
+  "1": {
+   "label": "green, lit streets",
+   "size": 3,
+   "members": [
+    "ابوذر",
+    "تاکسیرانی",
+    "پرستار"
+   ],
+   "centroid_z": {
+    "pop_density": -0.42,
+    "walk_score": -0.13,
+    "green_m2_person": 0.56,
+    "service_gap": -0.24,
+    "vulnerability": 0.27,
+    "small_units": -0.92,
+    "landuse_mix": -0.18,
+    "lit_roads": 4.02,
+    "metro_800m": -0.1
+   }
+  },
+  "2": {
+   "label": "green, service-poor, mixed use",
+   "size": 3,
+   "members": [
+    "حسین آباد دولاب",
+    "شاهد",
+    "قصرفیروزه"
+   ],
+   "centroid_z": {
+    "pop_density": -1.37,
+    "walk_score": -0.14,
+    "green_m2_person": 1.89,
+    "service_gap": 0.35,
+    "vulnerability": -0.69,
+    "small_units": -0.61,
+    "landuse_mix": 0.42,
+    "lit_roads": -0.04,
+    "metro_800m": -0.51
+   }
+  },
+  "3": {
+   "label": "small units, lit streets",
+   "size": 9,
+   "members": [
+    "جوادیه",
+    "دلگشا",
+    "سرآسیاب دولاب",
+    "شاهین",
+    "شکوفه",
+    "شیوا",
+    "صاحب الزمان",
+    "مینا",
+    "چهارصددستگاه"
+   ],
+   "centroid_z": {
+    "pop_density": 0.27,
+    "walk_score": 0.5,
+    "green_m2_person": -0.0,
+    "service_gap": -0.25,
+    "vulnerability": -0.21,
+    "small_units": 0.41,
+    "landuse_mix": -0.06,
+    "lit_roads": 0.5,
+    "metro_800m": -0.48
+   }
+  },
+  "4": {
+   "label": "high vulnerability, metro-served, service-poor, low walkability",
+   "size": 6,
+   "members": [
+    "دولاب",
+    "شهدای گمنام",
+    "صددستگاه",
+    "عارف",
+    "نبی اکرم",
+    "گذر پایین دولاب"
+   ],
+   "centroid_z": {
+    "pop_density": 0.09,
+    "walk_score": -0.32,
+    "green_m2_person": 0.08,
+    "service_gap": 0.36,
+    "vulnerability": 1.14,
+    "small_units": 0.18,
+    "landuse_mix": -0.34,
+    "lit_roads": 0.23,
+    "metro_800m": 0.39
+   }
+  }
+ },
+ "note": "Types use available proxies.  Tenure and age from the census blocks will sharpen the 'owner/older' vs 'renter/young' split."
+}

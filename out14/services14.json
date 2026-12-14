@@ -1,0 +1,282 @@
+{
+ "population": 489101,
+ "official_mahalle": 21,
+ "green_km2": 1.684,
+ "green_m2_per_person": 3.4,
+ "green_standard": 10.0,
+ "services": {
+  "school": {
+   "label": "مدرسه",
+   "count": 116,
+   "radius_m": 600,
+   "per_10000": 2.37,
+   "people_beyond": 7099,
+   "beyond_pct": 1,
+   "weakest": [
+    {
+     "mahalle": "قصرفیروزه",
+     "beyond_pct": 30,
+     "per_10000": 7.0
+    },
+    {
+     "mahalle": "شهدای گمنام",
+     "beyond_pct": 13,
+     "per_10000": 1.8
+    },
+    {
+     "mahalle": "پرستار",
+     "beyond_pct": 0,
+     "per_10000": 2.4
+    },
+    {
+     "mahalle": "ابوذر",
+     "beyond_pct": 0,
+     "per_10000": 0.8
+    },
+    {
+     "mahalle": "نبی اکرم",
+     "beyond_pct": 0,
+     "per_10000": 1.0
+    }
+   ],
+   "median_per_10000": 2.2,
+   "below_half_median": [
+    "ابوذر",
+    "نبی اکرم",
+    "شیوا",
+    "صددستگاه",
+    "مینا"
+   ]
+  },
+  "health": {
+   "label": "درمانگاه و داروخانه",
+   "count": 91,
+   "radius_m": 800,
+   "per_10000": 1.86,
+   "people_beyond": 7662,
+   "beyond_pct": 2,
+   "weakest": [
+    {
+     "mahalle": "قصرفیروزه",
+     "beyond_pct": 44,
+     "per_10000": 2.6
+    },
+    {
+     "mahalle": "حسین آباد دولاب",
+     "beyond_pct": 6,
+     "per_10000": 0.8
+    },
+    {
+     "mahalle": "تاکسیرانی",
+     "beyond_pct": 4,
+     "per_10000": 0.4
+    },
+    {
+     "mahalle": "شهدای گمنام",
+     "beyond_pct": 1,
+     "per_10000": 0.7
+    },
+    {
+     "mahalle": "پرستار",
+     "beyond_pct": 0,
+     "per_10000": 3.9
+    }
+   ],
+   "median_per_10000": 1.3,
+   "below_half_median": [
+    "شیوا",
+    "جوادیه",
+    "تاکسیرانی",
+    "صاحب الزمان",
+    "شاهین"
+   ]
+  },
+  "bakery": {
+   "label": "نانوایی",
+   "count": 83,
+   "radius_m": 500,
+   "per_10000": 1.7,
+   "people_beyond": 40005,
+   "beyond_pct": 8,
+   "weakest": [
+    {
+     "mahalle": "قصرفیروزه",
+     "beyond_pct": 90,
+     "per_10000": 0.0
+    },
+    {
+     "mahalle": "شاهین",
+     "beyond_pct": 35,
+     "per_10000": 0.0
+    },
+    {
+     "mahalle": "مینا",
+     "beyond_pct": 26,
+     "per_10000": 0.0
+    },
+    {
+     "mahalle": "شهدای گمنام",
+     "beyond_pct": 20,
+     "per_10000": 0.7
+    },
+    {
+     "mahalle": "حسین آباد دولاب",
+     "beyond_pct": 20,
+     "per_10000": 3.3
+    }
+   ],
+   "median_per_10000": 1.3,
+   "below_half_median": [
+    "مینا",
+    "عارف",
+    "شاهد",
+    "شاهین",
+    "قصرفیروزه"
+   ]
+  },
+  "daily": {
+   "label": "خرید روزانه",
+   "count": 66,
+   "radius_m": 500,
+   "per_10000": 1.35,
+   "people_beyond": 26936,
+   "beyond_pct": 6,
+   "weakest": [
+    {
+     "mahalle": "قصرفیروزه",
+     "beyond_pct": 74,
+     "per_10000": 1.8
+    },
+    {
+     "mahalle": "حسین آباد دولاب",
+     "beyond_pct": 20,
+     "per_10000": 1.7
+    },
+    {
+     "mahalle": "دولاب",
+     "beyond_pct": 12,
+     "per_10000": 0.4
+    },
+    {
+     "mahalle": "گذر پایین دولاب",
+     "beyond_pct": 11,
+     "per_10000": 0.4
+    },
+    {
+     "mahalle": "عارف",
+     "beyond_pct": 10,
+     "per_10000": 1.1
+    }
+   ],
+   "median_per_10000": 1.4,
+   "below_half_median": [
+    "نبی اکرم",
+    "دولاب",
+    "تاکسیرانی",
+    "گذر پایین دولاب",
+    "شاهین"
+   ]
+  },
+  "park": {
+   "label": "پارک",
+   "count": 471,
+   "radius_m": 300,
+   "per_10000": 9.63,
+   "people_beyond": 51767,
+   "beyond_pct": 11,
+   "weakest": [
+    {
+     "mahalle": "صددستگاه",
+     "beyond_pct": 64,
+     "per_10000": 0.0
+    },
+    {
+     "mahalle": "نبی اکرم",
+     "beyond_pct": 38,
+     "per_10000": 0.0
+    },
+    {
+     "mahalle": "گذر پایین دولاب",
+     "beyond_pct": 37,
+     "per_10000": 0.0
+    },
+    {
+     "mahalle": "عارف",
+     "beyond_pct": 33,
+     "per_10000": 0.0
+    },
+    {
+     "mahalle": "قصرفیروزه",
+     "beyond_pct": 18,
+     "per_10000": 0.0
+    }
+   ],
+   "median_per_10000": 0.0,
+   "below_half_median": []
+  },
+  "transit": {
+   "label": "ایستگاه حمل‌ونقل",
+   "count": 312,
+   "radius_m": 350,
+   "per_10000": 6.38,
+   "people_beyond": 52390,
+   "beyond_pct": 11,
+   "weakest": [
+    {
+     "mahalle": "شیوا",
+     "beyond_pct": 54,
+     "per_10000": 0.4
+    },
+    {
+     "mahalle": "قصرفیروزه",
+     "beyond_pct": 51,
+     "per_10000": 23.8
+    },
+    {
+     "mahalle": "پرستار",
+     "beyond_pct": 27,
+     "per_10000": 1.9
+    },
+    {
+     "mahalle": "تاکسیرانی",
+     "beyond_pct": 26,
+     "per_10000": 6.3
+    },
+    {
+     "mahalle": "مینا",
+     "beyond_pct": 22,
+     "per_10000": 2.0
+    }
+   ],
+   "median_per_10000": 2.8,
+   "below_half_median": [
+    "شیوا",
+    "جوادیه"
+   ]
+  }
+ },
+ "green_gap_m2": 3779070,
+ "green_mahalle_below_10": [
+  "پرستار",
+  "ابوذر",
+  "نبی اکرم",
+  "شهدای گمنام",
+  "دولاب",
+  "شیوا",
+  "صددستگاه",
+  "جوادیه",
+  "تاکسیرانی",
+  "شکوفه",
+  "گذر پایین دولاب",
+  "صاحب الزمان",
+  "دلگشا",
+  "چهارصددستگاه",
+  "مینا",
+  "عارف",
+  "شاهد",
+  "شاهین",
+  "سرآسیاب دولاب"
+ ],
+ "note_radius": "شعاع دسترسی یک فرض رایج برنامه‌ریزی است، نه استاندارد رسمی تهران. برای سبز (۱۰ مترمربع) و حمل‌ونقل (۳۵۰ متر) منبع رسمی هست.",
+ "note_count": "شمارش خدمات از OpenStreetMap است؛ ثبت ناقص است، پس عدد واقعی بیشتر و شکاف کمتر از این است."
+}

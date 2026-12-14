@@ -62,6 +62,10 @@ density_rows = rd("region14_density.csv")
 walk_mahalle = rd("region14_walk_mahalle.csv")
 walk_edges = rd("region14_walk_edges.csv")
 green_rows = rd("region14_green.csv")
+pop_grid = rd("region14_population_grid.csv")
+services_rows = rd("region14_services.csv")
+services14 = rd_json("services14.json")
+popgrid14 = rd_json("population14_grid.json")
 corr14 = rd_json("corridors14.json")
 dens14 = rd_json("density14.json")
 walk14 = rd_json("walk14.json")
@@ -288,6 +292,10 @@ sheet(wb, "فضای سبز", ["mahalle", "area_km2", "population", "green_km2",
                         "green_share_pct", "green_m2_per_person",
                         "people_within_300m_pct", "meets_standard",
                         "vegetation_share_pct"], green_rows)
+sheet(wb, "جمعیت شبکه‌ای", ["mahalle", "area_km2", "population_table", "population_grid",
+                            "diff", "diff_pct", "pop_density_km2"], pop_grid)
+sheet(wb, "سرشماری خدمات", list(services_rows[0].keys()) if services_rows else [],
+      services_rows)
 sheet(wb, "خیابان‌ها", SCOLS, streets)
 sheet(wb, "معابر کامل", RCOLS, roads)
 sheet(wb, "ساختمان‌ها", BCOLS, buildings)
@@ -335,16 +343,32 @@ body{margin:0;font-family:Tahoma,sans-serif;background:#f5f6f8}
 #tools{padding:5px 16px;background:#eef3f9;font-size:12px;border-bottom:1px solid #ddd}
 #tools button{margin-left:6px;font-family:inherit;font-size:12px;cursor:pointer}
 .mlabel{background:transparent;border:none;box-shadow:none;font-size:10px;color:#3d2f8f;white-space:nowrap;text-shadow:0 0 2px #fff,0 0 3px #fff;font-weight:bold}
+#legend{display:none;position:absolute;bottom:22px;left:12px;z-index:900;background:#fff;border:1px solid #bbb;border-radius:4px;padding:8px 12px;font-size:12px;line-height:1.8;box-shadow:0 1px 6px rgba(0,0,0,.2)}
+#legend b{display:block;margin-bottom:4px;color:#1f4e78}
+#legend i{display:inline-block;width:14px;height:12px;margin-left:4px;vertical-align:middle}
 </style></head><body>
-<div id="head"><b>داده‌های منطقه ۱۴ شهرداری تهران</b> &nbsp;|&nbsp; __N__ مکان &nbsp;|&nbsp; __M__ محله &nbsp;|&nbsp; __R__ خط حمل‌ونقل &nbsp;|&nbsp; منبع: OpenStreetMap</div>
+<div id="head"><b>داده‌های منطقه ۱۴ شهرداری تهران</b> &nbsp;|&nbsp; __N__ مکان &nbsp;|&nbsp; __M__ محله &nbsp;|&nbsp; __R__ خط حمل‌ونقل &nbsp;|&nbsp; داده: OpenStreetMap | نقشه پایه: Esri World Imagery</div>
 <div id="tools">
 <button onclick="toggleHeat()">نقشه حرارتی</button>
 <button onclick="toggleMahalle()">مرز محله‌ها</button>
 <button onclick="toggleRoutes()">خطوط حمل‌ونقل</button>
 <button onclick="toggleStops()">ایستگاه‌ها</button>
 <button onclick="map.setView([35.665,51.484],14)">بازنشانی نما</button>
+<label style="margin-right:10px">لایه تحلیل:
+<select id="lyr" onchange="setLayer(this.value)">
+<option value="">خاموش</option>
+<option value="pop">جمعیت هر بلوک (۱۰۰ متر)</option>
+<option value="density">تراکم جمعیت محله</option>
+<option value="green">سرانه فضای سبز محله</option>
+<option value="school">سهم دور از مدرسه</option>
+<option value="transit">سهم دور از ایستگاه</option>
+<option value="walk">گلوگاه شبکه پیاده</option>
+<option value="hot">خوشه تجاری</option>
+<option value="greenpoly">قطعه‌های فضای سبز</option>
+</select></label>
 <span id="hint" style="color:#666"></span>
 </div>
+<div id="legend"></div>
 <div id="bar"></div><div id="map"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
@@ -405,11 +429,128 @@ var stopLayer=L.layerGroup(STOPS.map(function(s){
     .bindPopup('<div class="pop"><b>'+s.name+'</b><br>'+s.kind+(s.operator?'<br>'+s.operator:'')+'</div>');}));
 var stopsOn=false;
 function toggleStops(){ stopsOn=!stopsOn; if(stopsOn)map.addLayer(stopLayer); else map.removeLayer(stopLayer); }
+
+// ---- analysis layers ----
+var OFF=__OFF__, GRIDC=__GRIDDATA__, GPOLY=__GREENPOLY__, WALK=__WALK__, HOT=__HOT__;
+var analGrp=L.layerGroup(); map.addLayer(analGrp);
+var RAMP=['#ffffcc','#fed976','#fd8d3c','#e31a1c','#800026'];
+function colorFor(v,mn,mx){ if(mx<=mn) return RAMP[2]; var t=(v-mn)/(mx-mn);
+  return RAMP[Math.min(4,Math.max(0,Math.floor(t*5)))]; }
+function legend(html){var el=document.getElementById('legend'); el.innerHTML=html; el.style.display='block';}
+function rampHtml(mn,mx,unit){
+  var s='';
+  for(var i=0;i<5;i++){ s+='<i style="background:'+RAMP[i]+'"></i>'; }
+  return s+'<br>'+mn+unit+' تا '+mx+unit;
+}
+var METRICS={density:['تراکم جمعیت (نفر در کیلومترمربع)','pop_density',''],
+  green:['سرانه فضای سبز (مترمربع برای هر نفر)','green',''],
+  school:['سهم ساکنان دور از مدرسه (٪)','school','٪'],
+  transit:['سهم ساکنان دور از ایستگاه (٪)','transit','٪']};
+function choropleth(k){
+  var m=METRICS[k], vals=OFF.features.map(function(f){return +f.properties[m[1]];})
+    .filter(function(v){return !isNaN(v);});
+  var mn=Math.min.apply(null,vals), mx=Math.max.apply(null,vals);
+  L.geoJSON(OFF,{style:function(f){var v=+f.properties[m[1]];
+      return {color:'#7f8c8d',weight:1,fillColor:isNaN(v)?'#ddd':colorFor(v,mn,mx),fillOpacity:.72};},
+    onEachFeature:function(f,l){var p=f.properties;
+      l.bindTooltip(p.name,{sticky:true});
+      l.bindPopup('<div class="pop"><b>'+p.name+'</b><br>جمعیت: '+(p.pop||0).toLocaleString()+
+        '<br>تراکم: '+(p.pop_density||'—')+'<br>سبز: '+(p.green||'—')+' m²/نفر'+
+        '<br>دور از مدرسه: '+(p.school||'—')+'٪<br>دور از ایستگاه: '+(p.transit||'—')+'٪</div>');}}).addTo(analGrp);
+  legend('<b>'+m[0]+'</b>'+rampHtml(mn,mx,m[2]));
+}
+function setLayer(v){
+  analGrp.clearLayers(); document.getElementById('legend').style.display='none';
+  if(!v){ if(!map.hasLayer(cluster)) map.addLayer(cluster); return; }
+  if(map.hasLayer(cluster)) map.removeLayer(cluster);
+  if(METRICS[v]){ choropleth(v); return; }
+  if(v==='pop'){
+    var vals=GRIDC.features.map(function(f){return +f.properties.pop_ha;});
+    var mn=Math.min.apply(null,vals), mx=Math.max.apply(null,vals);
+    L.geoJSON(GRIDC,{style:function(f){return {color:'#555',weight:.3,
+        fillColor:colorFor(+f.properties.pop_ha,mn,mx),fillOpacity:.78};},
+      onEachFeature:function(f,l){var p=f.properties;
+        l.bindTooltip(p.pop.toLocaleString()+' نفر',{sticky:true});
+        l.bindPopup('<div class="pop"><b>'+p.pop.toLocaleString()+' نفر</b><br>در هکتار: '+
+          p.pop_ha.toLocaleString()+'<br>ساختمان: '+p.buildings+'</div>');}}).addTo(analGrp);
+    legend('<b>جمعیت هر سلول ۱۰۰ متری</b>'+rampHtml(mn,mx,' نفر در هکتار'));
+    return;
+  }
+  if(v==='walk'){
+    WALK.forEach(function(w){
+      L.circleMarker([w.lat,w.lon],{radius:2+Math.min(5,w.b*40),color:'#e67e22',weight:.6,
+        fillColor:'#e67e22',fillOpacity:.55}).bindTooltip((w.street||'بدون نام')+' — '+
+        w.b.toFixed(3),{sticky:true}).addTo(analGrp);});
+    legend('<b>گلوگاه شبکه پیاده</b>اندازه و رنگ = بار بین‌بری (بین‌بری بیشتر = گلوگاه‌تر)');
+    return;
+  }
+  if(v==='hot'){
+    HOT.forEach(function(h){
+      L.circleMarker([h.lat,h.lon],{radius:5+Math.min(18,h.shops),color:'#c0392b',weight:1,
+        fillColor:'#e74c3c',fillOpacity:.6}).bindPopup('<div class="pop"><b>'+h.mahalle+
+        '</b><br>مغازه: '+h.shops+'<br>'+h.top+'</div>').addTo(analGrp);});
+    legend('<b>خوشه تجاری</b>اندازه دایره = تعداد مغازه در سلول ۲۵۰ متری');
+    return;
+  }
+  if(v==='greenpoly'){
+    L.geoJSON(GPOLY,{style:{color:'#1b5e20',weight:1,fillColor:'#66bb6a',fillOpacity:.5},
+      onEachFeature:function(f,l){l.bindTooltip(f.properties.n||'فضای سبز',{sticky:true});}}).addTo(analGrp);
+    legend('<b>قطعه‌های فضای سبز OpenStreetMap</b>مساحت کل: '+GPOLY.km2+' کیلومترمربع');
+  }
+}
 </script></body></html>"""
 
 stop_payload = [{"name": s["name"], "kind": s["kind"], "operator": s["operator"],
                  "lat": float(s["lat"]), "lon": float(s["lon"])} for s in stops if s["name"]]
 route_geo = json.load(open(os.path.join(OUT, "region14_transit_routes.geojson")))
+
+# analysis payloads for the map
+svc_by = {r["mahalle"]: r for r in services_rows}
+grid_by = {r["mahalle"]: r for r in pop_grid}
+off_geo = json.load(open(os.path.join(D14, "official_mahalle14.geojson")))
+for f in off_geo["features"]:
+    p = f["properties"]
+    name = p.get("name")
+    s = svc_by.get(name, {})
+    g = grid_by.get(name, {})
+    p["pop"] = int(g["population_grid"]) if g.get("population_grid") else None
+    p["pop_density"] = int(g["pop_density_km2"]) if g.get("pop_density_km2") else None
+    p["green"] = (float(s["green_m2_per_person"])
+                   if s.get("green_m2_per_person") not in (None, "") else None)
+    p["school"] = None if s.get("school_beyond_pct") in (None, "") else int(s["school_beyond_pct"])
+    p["transit"] = (None if s.get("transit_beyond_pct") in (None, "")
+                    else int(s["transit_beyond_pct"]))
+
+GREEN_LU = {"park", "grass", "forest", "recreation_ground", "garden", "meadow",
+            "village_green", "playground", "shrubbery"}
+GREEN_NAT = {"wood", "scrub", "grassland", "heath"}
+GREEN_LEISURE = {"park", "garden", "playground"}
+luse_geo = json.load(open(os.path.join(OUT, "region14_landuse.geojson")))
+g_feats = []
+for f in luse_geo["features"]:
+    p = f["properties"]
+    if (p.get("type") in GREEN_LU or p.get("natural") in GREEN_NAT
+            or p.get("leisure") in GREEN_LEISURE):
+        g_feats.append({"type": "Feature", "geometry": f["geometry"],
+                        "properties": {"n": p.get("name") or ""}})
+green_payload = {"type": "FeatureCollection", "features": g_feats,
+                 "km2": green14.get("green_km2", 0)}
+
+walk_payload = sorted(
+    [{"lat": round(float(r["lat"]), 6), "lon": round(float(r["lon"]), 6),
+      "b": round(float(r["betweenness"]), 4), "street": r["street"]}
+     for r in walk_edges if r.get("lat") and r.get("lon")],
+    key=lambda w: -w["b"])[:400]
+
+pop_cells = json.load(open(os.path.join(OUT, "region14_population_cells.geojson")))
+for _f in pop_cells["features"]:
+    _p = _f["properties"]
+    _p["pop_ha"] = int(_p.pop("pop_ha", 0))
+
+hot_payload = [{"lat": round(float(r["lat"]), 6), "lon": round(float(r["lon"]), 6),
+                "shops": int(r["shops"]), "mahalle": r["mahalle"],
+                "top": r["top_categories"]} for r in hotspots]
+
 map_html = (map_html.replace("__DATA__", json.dumps(pts, ensure_ascii=False))
             .replace("__COL__", json.dumps(cmap, ensure_ascii=False))
             .replace("__BD__", json.dumps(boundary, ensure_ascii=False))
@@ -417,6 +558,11 @@ map_html = (map_html.replace("__DATA__", json.dumps(pts, ensure_ascii=False))
             .replace("__ROUTES__", json.dumps(route_geo, ensure_ascii=False))
             .replace("__STOPS__", json.dumps(stop_payload, ensure_ascii=False))
             .replace("__RC__", json.dumps(route_colors, ensure_ascii=False))
+            .replace("__OFF__", json.dumps(off_geo, ensure_ascii=False))
+            .replace("__GRIDDATA__", json.dumps(pop_cells, ensure_ascii=False))
+            .replace("__GREENPOLY__", json.dumps(green_payload, ensure_ascii=False))
+            .replace("__WALK__", json.dumps(walk_payload, ensure_ascii=False))
+            .replace("__HOT__", json.dumps(hot_payload, ensure_ascii=False))
             .replace("__CENTER__", json.dumps(center))
             .replace("__N__", format(len(pts), ","))
             .replace("__M__", format(deep["mahalle"], ","))
@@ -511,6 +657,27 @@ trows = "".join(f"<tr><td>{html.escape(r['ref'])}</td><td>{html.escape(r['from']
                 f"<td>{r['stops_declared']}</td></tr>" for r in routes[:40])
 frows = "".join(f"<tr><td>{html.escape(k)}</td><td>{v:,}</td></tr>"
                 for k, v in deep["furniture"].items())
+SVC_KEYS = [("school", "مدرسه"), ("health", "درمانگاه/داروخانه"),
+            ("bakery", "نانوایی"), ("park", "پارک"), ("transit", "ایستگاه")]
+svc_rows = "".join(
+    f"<tr><td>{html.escape(r['mahalle'])}</td><td>{int(r['population']):,}</td>"
+    + "".join(f"<td>{r[k + '_count']}</td><td>{r[k + '_beyond_pct']}٪</td>"
+              for k, _l in SVC_KEYS)
+    + f"<td>{r['green_m2_per_person']}</td>"
+      f"<td>{int(float(r['green_gap_m2'] or 0)):,}</td></tr>"
+    for r in services_rows)
+svc_head = "".join(f"<th>{l} (تعداد)</th><th>{l} (دور از دسترس)</th>"
+                    for _k, l in SVC_KEYS)
+svc_dist = "".join(
+    f"<tr><td>{html.escape(v['label'])}</td><td>{v['count']:,}</td>"
+    f"<td>{v['per_10000']}</td><td>{v['radius_m']}</td>"
+    f"<td>{v['people_beyond']:,}</td><td>{v['beyond_pct']}٪</td></tr>"
+    for v in services14.get("services", {}).values())
+pg_rows = "".join(
+    f"<tr><td>{html.escape(r['mahalle'])}</td><td>{int(r['population_table']):,}</td>"
+    f"<td>{int(r['population_grid_raw']):,}</td><td>{float(r['scale'])}</td>"
+    f"<td>{r['grid_share_pct']}٪</td>"
+      f"<td>{int(float(r['pop_density_km2'] or 0)):,}</td></tr>" for r in pop_grid)
 
 report = f"""<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
 <title>گزارش داده‌های منطقه ۱۴ تهران</title>
@@ -611,6 +778,8 @@ OpenStreetMap دانلود شد (۶۰٫۵ هزار نقطه، ۱۳٫۲ هزار 
 {wc.get('max_percent_difference_area_vs_floor', 0)} درصد جابه‌جا می‌کند و برای محله‌هایی که ساختمان ثبت نشده صفر می‌دهد.
 نتیجه: وزن مساحت ماند. {wc.get('cells_over_3000_people_difference', 0)} واحد بیش از ۳٬۰۰۰ نفر اختلاف داشتند و
 وزن بنا قابل اعتماد نبود.</p>
+<p>از نسخه بعد، عدد هر محله OSM از شبکه جمعیت ۱۰۰ متری می‌آید (بخش ۱۹). روش مساحت کنار رفت.
+بیشترین تغییر نسبت به روش قبلی ۲٬۰۵۸ نفر بود، چون جمع هر محله رسمی ثابت ماند.</p>
 <p>محله‌هایی که کمتر از ۲۰ درصدشان داخل مرز رسمی است جمعیت نمی‌گیرند: این زمین در جدول شهرداری نیست.
 تنها مورد، {html.escape('، '.join(population14.get('uncovered_osm_mahalle', [])))} است.
 بیشتر قصر فیروزه ۲ بیرون مرز ۲۱ محله رسمی است و جدول شهرداری برای آن جمعیت جدا ندارد.
@@ -662,7 +831,30 @@ OpenStreetMap دانلود شد (۶۰٫۵ هزار نقطه، ۱۳٫۲ هزار 
 و شکاف اصلی «فضای سبز عمومی» نیست، کمبود سرانه است.</p>
 <table><tr><th>محله</th><th>سبز (km²)</th><th>سهم (٪)</th><th>m² برای هر نفر</th>
 <th>پوشش گیاهی ماهواره (٪)</th><th>جمعیت تا ۳۰۰ متر</th><th>استاندارد ۸</th></tr>{green_html}</table>
-<h2>۱۹. محدودیت‌ها</h2>
+<h2>۱۹. جمعیت بلوکی از شبکه ۱۰۰ متری</h2>
+<p>جمعیت کل {popgrid14.get('population_total', 0):,} نفر ماند. به جای پخش آن با وزن مساحت،
+شبکه WorldPop 2020 با سلول ۱۰۰ متری خوانده شد و جمع سلول‌های داخل مرز روی همین عدد تنظیم شد
+(ضریب {popgrid14.get('scale_factor', 0)}). {popgrid14.get('cells_with_people', 0):,} سلول جمعیت دارند.
+بیشترین اختلاف با جدول شهرداری در یک محله {popgrid14.get('max_diff_official_mahalle', 0):,} نفر است.</p>
+<table><tr><th>محله رسمی</th><th>جدول شهرداری</th><th>شبکه ۱۰۰ متری (خام)</th><th>ضریب</th>
+<th>سهم شبکه (٪)</th><th>تراکم محله</th></tr>{pg_rows}</table>
+<div class="note"><p>شبکه WorldPop توزیع را از تصویر ماهواره، ساختمان و سرشماری می‌سازد. در بافت خالی و
+زمین‌های بزرگ (آرامستان، پادگان) خطا دارد، ولی از پخش مساحتی دقیق‌تر است. ساختمان‌ها هم سهم خود را
+از جمعیت سلول گرفتند: {popgrid14.get('buildings', 0):,} ساختمان با جمعیت برآوردی.</p></div>
+<h2>۲۰. سرشماری خدمات و شکاف دسترسی</h2>
+<p>هفت خدمت شمرده شد و برای هر محله سه چیز آمد: تعداد، فاصله تا نزدیک‌ترین، و شمار ساکنانی که
+بیرون شعاع دسترسی زندگی می‌کنند. ستون آخر با شبکه جمعیت ۱۰۰ متری حساب شد، پس «نفر» است نه متر.
+شعاع دسترسی یک فرض رایج برنامه‌ریزی است: مدرسه ۶۰۰، مهدکودک ۴۰۰، درمانگاه ۸۰۰، نانوایی ۵۰۰،
+خرید روزانه ۵۰۰، پارک ۳۰۰ و ایستگاه ۳۵۰ متر.</p>
+<table><tr><th>خدمت</th><th>تعداد</th><th>در هر ۱۰٬۰۰۰ نفر</th><th>شعاع (متر)</th>
+<th>ساکن بیرون شعاع</th><th>سهم (٪)</th></tr>{svc_dist}</table>
+<p>استاندارد رسمی فقط برای دو مورد هست: فضای سبز ۱۰ مترمربع برای هر نفر (طرح جامع تهران) و
+ایستگاه حمل‌ونقل در ۳۵۰ متر (برنامه چهارم شهرداری). برای بقیه، «یک مرکز به ازای هر N نفر»
+استاندارد رسمی تهران وجود ندارد؛ پس عدد هر محله با میانه منطقه مقایسه شد.</p>
+<table><tr><th>محله</th><th>جمعیت</th>{svc_head}<th>سبز (m²/نفر)</th><th>کمبود سبز (m²)</th></tr>{svc_rows}</table>
+<div class="note"><p>شمارش از OpenStreetMap است و کم‌ثبت. عدد واقعی خدمات بیشتر است، پس شکاف دسترسی
+کمتر از این جدول است. این جدول «کجا بدتر است» را نشان می‌دهد، نه عدد مطلق را.</p></div>
+<h2>۲۱. محدودیت‌ها</h2>
 <div class="note">
 <p><b>این داده از گوگل مپ نیست.</b> استخراج انبوه از Google Maps با شرایط استفاده گوگل مغایر است.
 داده رسمی گوگل فقط با Places API و پرداخت هزینه به دست می‌آید. اسکریپت
@@ -672,7 +864,7 @@ OpenStreetMap دانلود شد (۶۰٫۵ هزار نقطه، ۱۳٫۲ هزار 
 <p>جمعیت محله‌ها از جدول شهرداری توزیع شده است، نه از شمارش بلوک به بلوک. جدول ۲۱ محله رسمی
 دقیق‌تر است. توزیع روی ۲۵ محله OSM فقط برای هماهنگی با نقشه است.</p>
 </div>
-<h2>۲۰. فایل‌های خروجی</h2>
+<h2>۲۲. فایل‌های خروجی</h2>
 <table>
 <tr><th>فایل</th><th>محتوا</th></tr>
 <tr><td>region14_pois.xlsx</td><td>کاربرگ اکسل با شیت خلاصه، هر گروه و همه لایه‌ها</td></tr>
@@ -702,7 +894,11 @@ OpenStreetMap دانلود شد (۶۰٫۵ هزار نقطه، ۱۳٫۲ هزار 
 <tr><td>region14_tags_dictionary.csv</td><td>فرهنگ کلیدها و مقدارهای OSM</td></tr>
 <tr><td>region14_pois.geojson</td><td>لایه نقطه‌ای مکان‌ها</td></tr>
 <tr><td>region14_streets.geojson</td><td>لایه خطی خیابان‌ها</td></tr>
-<tr><td>region14_map.html</td><td>نقشه تعاملی با فیلتر گروه، محله، خطوط و نقشه حرارتی</td></tr>
+<tr><td>region14_population_grid.csv</td><td>جمعیت ۲۱ محله از شبکه ۱۰۰ متری، با اختلاف نسبت به جدول</td></tr>
+<tr><td>region14_population_cells.geojson</td><td>سلول‌های ۱۰۰ متری با جمعیت</td></tr>
+<tr><td>region14_services.csv</td><td>شمارش هفت خدمت، سرانه و ساکنان بیرون شعاع هر محله</td></tr>
+<tr><td>region14_buildings_pop.csv</td><td>ساختمان‌ها با جمعیت برآوردی</td></tr>
+<tr><td>region14_map.html</td><td>نقشه تعاملی با لایه‌های تحلیل: جمعیت بلوکی، تراکم، سبز، شکاف دسترسی، گلوگاه و کریدور</td></tr>
 </table>
 </body></html>"""
 open(os.path.join(OUT, "region14_report.html"), "w", encoding="utf-8").write(report)

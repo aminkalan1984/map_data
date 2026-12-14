@@ -1,0 +1,30 @@
+{
+ "official_mahalle": 21,
+ "metro_stations": 19,
+ "bus_stops": 297,
+ "bus_routes": 46,
+ "metro_routes": 6,
+ "parking_facilities": 40,
+ "residents_within_500m_metro": 182751,
+ "residents_within_500m_metro_pct": 37.4,
+ "residents_within_800m_metro": 364719,
+ "residents_within_800m_metro_pct": 74.6,
+ "mahalle_with_no_metro": [
+  "پرستار",
+  "ابوذر",
+  "شهدای گمنام",
+  "شیوا",
+  "جوادیه",
+  "حسین آباد دولاب",
+  "شکوفه",
+  "گذر پایین دولاب",
+  "دلگشا",
+  "چهارصددستگاه",
+  "مینا",
+  "عارف",
+  "شاهد",
+  "شاهین",
+  "سرآسیاب دولاب"
+ ],
+ "note": "Metro coverage uses the 100 m population grid, so the number is residents, not metres. Bus route geometry is not clipped to mahalle here; only stops are counted per mahalle."
+}

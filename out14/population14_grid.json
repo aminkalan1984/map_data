@@ -1,0 +1,108 @@
+{
+ "source": "GHSL GHS-POP 2020 100 m (JRC), tile R6_C24",
+ "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2020_GLOBE_R2023A_4326_3ss/V1-0/tiles/GHS_POP_E2020_GLOBE_R2023A_4326_3ss_V1_0_R6_C24.zip",
+ "population_total": 489101,
+ "cells_with_people": 3102,
+ "cell_size_m": 100,
+ "official_mahalle": 21,
+ "grid_raw_total": 287719,
+ "grid_vs_table_pct": 58.8,
+ "outside_official_layer_people": 22557,
+ "factor_extremes": [
+  {
+   "mahalle": "نبی اکرم",
+   "scale": 2.872,
+   "grid_share_pct": 3.8,
+   "table_share_pct": 6.4
+  },
+  {
+   "mahalle": "سرآسیاب دولاب",
+   "scale": 2.871,
+   "grid_share_pct": 1.4,
+   "table_share_pct": 2.4
+  },
+  {
+   "mahalle": "دلگشا",
+   "scale": 2.789,
+   "grid_share_pct": 2.7,
+   "table_share_pct": 4.4
+  },
+  {
+   "mahalle": "دولاب",
+   "scale": 2.695,
+   "grid_share_pct": 3.3,
+   "table_share_pct": 5.2
+  },
+  {
+   "mahalle": "شیوا",
+   "scale": 2.66,
+   "grid_share_pct": 3.2,
+   "table_share_pct": 5.1
+  },
+  {
+   "mahalle": "جوادیه",
+   "scale": 2.614,
+   "grid_share_pct": 3.3,
+   "table_share_pct": 5.0
+  }
+ ],
+ "factor_range": [
+  0.19,
+  2.87
+ ],
+ "factor_note": "ضریب بزرگ‌تر از ۱ یعنی GHSL در آن محله کمتر از جدول شهرداری جمعیت گذاشته. این ضریب سطح را درست می‌کند، نه الگوی داخل محله را.",
+ "osm_mahalle_max_change": -2058,
+ "osm_changes": [
+  {
+   "mahalle": "قصر فیروزه ۱",
+   "area_method": 14132,
+   "grid": 12074,
+   "diff": -2058
+  },
+  {
+   "mahalle": "آهنگ",
+   "area_method": 54341,
+   "grid": 52703,
+   "diff": -1638
+  },
+  {
+   "mahalle": "پرستار",
+   "area_method": 27524,
+   "grid": 28665,
+   "diff": 1141
+  },
+  {
+   "mahalle": "مینای شمالی",
+   "area_method": 20443,
+   "grid": 19473,
+   "diff": -970
+  },
+  {
+   "mahalle": "دهم فروردین",
+   "area_method": 27669,
+   "grid": 28588,
+   "diff": 919
+  },
+  {
+   "mahalle": "تاکسیرانی",
+   "area_method": 21087,
+   "grid": 21964,
+   "diff": 877
+  },
+  {
+   "mahalle": "شهرابی",
+   "area_method": 7253,
+   "grid": 6383,
+   "diff": -870
+  },
+  {
+   "mahalle": "شاهین",
+   "area_method": 15337,
+   "grid": 16119,
+   "diff": 782
+  }
+ ],
+ "people_in_cells_without_buildings": 11745,
+ "buildings": 18154,
+ "note": "جمع هر محله رسمی ثابت ماند و شبکه فقط سهم بلوک‌ها را داد. GHSL توزیع را از تصویر ماهواره و سرشماری می‌سازد؛ در محله‌هایی که سهم شبکه با جدول زیاد تفاوت دارد (ستون ضریب)، عدد بلوک کم‌اعتبار است."
+}

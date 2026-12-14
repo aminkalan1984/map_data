@@ -1,0 +1,199 @@
+{
+ "source_osm": "OpenStreetMap extract in data14/tiles, parsed and cached in data14/osm_culture14.json",
+ "population_grid": "out14/region14_population_cells.geojson",
+ "mahalle_count": 21,
+ "population_total": 489101,
+ "weights": {
+  "Social trust": 1.0,
+  "Sense of belonging": 1.0,
+  "Local identity": 1.0,
+  "Cultural experience quality": 1.0
+ },
+ "weight_covered_pct": {
+  "Social trust": 60,
+  "Sense of belonging": 35,
+  "Local identity": 70,
+  "Cultural experience quality": 55
+ },
+ "top": {
+  "Social trust": [
+   {
+    "mahalle": "شکوفه",
+    "score": 56.8
+   },
+   {
+    "mahalle": "صاحب الزمان",
+    "score": 55.4
+   },
+   {
+    "mahalle": "قصرفیروزه",
+    "score": 54.5
+   },
+   {
+    "mahalle": "حسین آباد دولاب",
+    "score": 53.8
+   },
+   {
+    "mahalle": "تاکسیرانی",
+    "score": 52.0
+   }
+  ],
+  "Sense of belonging": [
+   {
+    "mahalle": "صاحب الزمان",
+    "score": 100.0
+   },
+   {
+    "mahalle": "حسین آباد دولاب",
+    "score": 97.4
+   },
+   {
+    "mahalle": "تاکسیرانی",
+    "score": 87.3
+   },
+   {
+    "mahalle": "شهدای گمنام",
+    "score": 71.4
+   },
+   {
+    "mahalle": "دولاب",
+    "score": 70.3
+   }
+  ],
+  "Local identity": [
+   {
+    "mahalle": "شاهد",
+    "score": 67.9
+   },
+   {
+    "mahalle": "تاکسیرانی",
+    "score": 44.2
+   },
+   {
+    "mahalle": "صددستگاه",
+    "score": 32.1
+   },
+   {
+    "mahalle": "چهارصددستگاه",
+    "score": 25.4
+   },
+   {
+    "mahalle": "دلگشا",
+    "score": 25.3
+   }
+  ],
+  "Cultural experience quality": [
+   {
+    "mahalle": "شاهد",
+    "score": 86.4
+   },
+   {
+    "mahalle": "چهارصددستگاه",
+    "score": 83.9
+   },
+   {
+    "mahalle": "تاکسیرانی",
+    "score": 82.1
+   },
+   {
+    "mahalle": "قصرفیروزه",
+    "score": 78.2
+   },
+   {
+    "mahalle": "شکوفه",
+    "score": 64.0
+   }
+  ]
+ },
+ "bottom": {
+  "Social trust": [
+   {
+    "mahalle": "جوادیه",
+    "score": 12.9
+   },
+   {
+    "mahalle": "نبی اکرم",
+    "score": 21.3
+   },
+   {
+    "mahalle": "عارف",
+    "score": 27.8
+   },
+   {
+    "mahalle": "مینا",
+    "score": 28.1
+   },
+   {
+    "mahalle": "دولاب",
+    "score": 34.0
+   }
+  ],
+  "Sense of belonging": [
+   {
+    "mahalle": "صددستگاه",
+    "score": 19.5
+   },
+   {
+    "mahalle": "گذر پایین دولاب",
+    "score": 19.7
+   },
+   {
+    "mahalle": "نبی اکرم",
+    "score": 31.5
+   },
+   {
+    "mahalle": "جوادیه",
+    "score": 31.5
+   },
+   {
+    "mahalle": "قصرفیروزه",
+    "score": 32.0
+   }
+  ],
+  "Local identity": [
+   {
+    "mahalle": "نبی اکرم",
+    "score": 10.7
+   },
+   {
+    "mahalle": "شاهین",
+    "score": 10.7
+   },
+   {
+    "mahalle": "قصرفیروزه",
+    "score": 10.7
+   },
+   {
+    "mahalle": "صاحب الزمان",
+    "score": 10.7
+   },
+   {
+    "mahalle": "مینا",
+    "score": 10.7
+   }
+  ],
+  "Cultural experience quality": [
+   {
+    "mahalle": "شاهین",
+    "score": 0.0
+   },
+   {
+    "mahalle": "عارف",
+    "score": 0.0
+   },
+   {
+    "mahalle": "پرستار",
+    "score": 0.0
+   },
+   {
+    "mahalle": "مینا",
+    "score": 0.0
+   },
+   {
+    "mahalle": "ابوذر",
+    "score": 0.0
+   }
+  ]
+ },
+ "note": "Scores are partial: they use only OSM-based indicators and the 100 m population grid, and renormalise the available weights. Trust, belonging and identity need survey and census data before the scores are valid. OSM coverage in Tehran is incomplete, so counts are lower bounds and comparisons are relative."
+}

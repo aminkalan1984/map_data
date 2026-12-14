@@ -1,0 +1,24 @@
+﻿construct,indicator,measure,source,current_column,needed_dataset,status,direction,weight
+Social trust,Local associations,"Community centres, NGOs, charities and clubs per 10,000 residents","OpenStreetMap Overpass API (amenity=community_centre, office=ngo, club=*)",associations_per_10000,,current,+,0.2
+Social trust,Third places,"Cafes, restaurants, parks, playgrounds and libraries per 10,000 residents","OpenStreetMap Overpass API (amenity=cafe, leisure=park)",third_places_per_10000,,current,+,0.15
+Social trust,Access to third places,Share of residents within 400 m of a third place,This project: 100 m population grid + OSM,pct_people_within_400m_third_place,,current,+,0.15
+Social trust,Street activity,"Retail and food businesses per square kilometre, a natural-surveillance proxy","OpenStreetMap (shop=*, amenity=cafe/restaurant) from data14/tiles",shops_per_km2,Municipal lighting and crime data,proxy,+,0.1
+Social trust,Crime,"Reported crimes per 10,000 residents",Tehran Police / Tehran 137 open data,,Mahalle-level crime counts,needed,-,0.15
+Social trust,Generalised trust,Share of residents who say most people can be trusted,Social capital survey (mahalle sample),,Mahalle-level trust score,needed,+,0.25
+Sense of belonging,Length of residence,Share of residents who have lived in the mahalle for 5 years or more,Census 1395 block table: total migrants per block (proxy: non-migrant share),non_migrant_share,Mahalle-level duration of residence (survey or detailed census),proxy,+,0.25
+Sense of belonging,Home ownership,Share of households that own their dwelling,Census 1395 block table: tenure columns (ملکی/رهن/استیجاری/سایر/اظهارنشده),pct_owner_occupied,Mahalle-level tenure,current,+,0.15
+Sense of belonging,Everyday access,"Share of residents within 400 m of a bakery, daily shop, school or park",This project: 100 m population grid + OpenStreetMap extract,pct_people_within_400m_daily,,current,+,0.2
+Sense of belonging,Local gathering places,"Mosques, community centres, parks and markets per 10,000 residents","OpenStreetMap Overpass API (amenity=place_of_worship, leisure=park)",gathering_per_10000,,current,+,0.15
+Sense of belonging,Felt belonging,Share of residents who agree that they feel part of the mahalle,"Mahalle survey: 40_belonging_survey14.py (Likert 1-5, >=30 per mahalle)",felt_belonging_score,Mahalle-level belonging score,proxy,+,0.25
+Local identity,Heritage,"Historic buildings, sites and heritage records per square kilometre","OpenStreetMap Overpass API (historic=*, heritage=*) + Wikidata",heritage_per_km2,Municipality heritage register (gis.tehran.ir),current,+,0.25
+Local identity,Named landmarks,"Named attractions, museums and historic places per square kilometre",OpenStreetMap Overpass API + Wikidata geosearch,landmarks_per_km2,,current,+,0.15
+Local identity,Local culture places,"Markets, bookshops, craft and music shops per 10,000 residents","OpenStreetMap Overpass API (amenity=marketplace, shop=books, craft=*)",local_culture_per_10000,,current,+,0.15
+Local identity,Public art,"Murals, statues and memorials per square kilometre","OpenStreetMap Overpass API (tourism=artwork, historic=memorial)",public_art_per_km2,,current,+,0.15
+Local identity,Local events,Local ceremonies and festivals per year,Tehran Cultural Centres (farhangsara.ir) + municipality calendar,,Event counts by mahalle,needed,+,0.1
+Local identity,Identity participation,Share of residents who take part in local ceremonies or groups,Mahalle survey,,Mahalle-level participation,needed,+,0.2
+Cultural experience quality,Cultural venues,"Theatres, cinemas, museums, galleries, libraries and cultural centres per 10,000 residents",OpenStreetMap Overpass API + Ministry of Culture venue list,culture_per_10000,,current,+,0.2
+Cultural experience quality,Venue diversity,Shannon diversity of cultural venue types,OpenStreetMap Overpass API,culture_type_diversity,,current,+,0.15
+Cultural experience quality,Cultural access,Share of residents within 800 m of a cultural venue,This project: 100 m population grid + OSM,pct_people_within_800m_culture,,current,+,0.2
+Cultural experience quality,Venue rating,"Mean Google rating of cultural venues, weighted by review count","Google Places API (New): rating, userRatingCount",,API key and venue match table,needed,+,0.15
+Cultural experience quality,Programme,Cultural events per month at venues in the mahalle,Tehran Cultural Centres (farhangsara.ir) + venue websites,,Event counts by mahalle,needed,+,0.15
+Cultural experience quality,Affordability,Share of cultural venues that are free or low cost,Google Places API priceLevel + venue price lists,,Price level by venue,needed,+,0.15

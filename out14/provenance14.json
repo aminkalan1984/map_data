@@ -1,0 +1,81 @@
+{
+ "indicators": 69,
+ "by_grade": {
+  "needed": 40,
+  "proxy": 23,
+  "measured": 2,
+  "estimated": 4
+ },
+ "by_domain": {
+  "Economic security": {
+   "needed": 4
+  },
+  "Education": {
+   "needed": 5,
+   "proxy": 1
+  },
+  "Health": {
+   "needed": 4,
+   "proxy": 1
+  },
+  "Housing": {
+   "proxy": 3,
+   "needed": 4
+  },
+  "Social capital and safety": {
+   "proxy": 1,
+   "needed": 3
+  },
+  "Services and environment": {
+   "proxy": 3
+  },
+  "Cultural supply": {
+   "proxy": 5,
+   "needed": 4
+  },
+  "Cultural participation": {
+   "needed": 9
+  },
+  "Income": {
+   "needed": 2
+  },
+  "Employment": {
+   "needed": 2
+  },
+  "Services": {
+   "proxy": 4
+  },
+  "Environment": {
+   "proxy": 3,
+   "needed": 1
+  },
+  "Mobility": {
+   "proxy": 2
+  },
+  "Digital": {
+   "needed": 1
+  },
+  "Social protection": {
+   "needed": 1
+  },
+  "Population": {
+   "measured": 1
+  },
+  "Area": {
+   "measured": 1
+  },
+  "Livability": {
+   "estimated": 1
+  },
+  "Equity": {
+   "estimated": 1
+  },
+  "Investment": {
+   "estimated": 1
+  },
+  "Vulnerability": {
+   "estimated": 1
+  }
+ },
+ "note": "Higher grade = closer to a direct count.  Proxy and estimated rows must be read as relative, not absolute."
+}

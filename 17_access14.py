@@ -20,6 +20,8 @@ from collections import defaultdict
 from shapely.geometry import Point, shape
 from shapely.ops import transform, unary_union
 
+from mahalle_geo14 import dominant_official
+
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(BASE, "out14")
 
@@ -72,6 +74,7 @@ for f in json.load(open(os.path.join(BASE, "data14", "official_mahalle14.geojson
     if not g.is_empty:
         official.append({"name": p["name"], "population": p["population"] or 0,
                          "geom": g, "area_km2": g.area * M_LAT * M_LON / 1e6})
+official_geoms = {o["name"]: o["geom"] for o in official}
 stops = list(csv.DictReader(open(os.path.join(OUT, "region14_transit_stops.csv"),
                                  encoding="utf-8-sig")))
 
@@ -109,6 +112,9 @@ for a in sorted(admin, key=lambda x: x["name"]):
            "pois": sum(1 for r in places if r["mahalle"] == a["name"])}
     row["nahiye"] = next((name for name, ny in nahiyes
                           if ny.contains(g.representative_point())), "")
+    d = dominant_official(g, official_geoms)
+    row["official_mahalle"] = d["official_mahalle"]
+    row["share_of_osm_area_pct"] = d["share_of_osm_area_pct"]
     for key, (label, _cats) in CLASSES.items():
         pts = points[key]
         inside = sum(1 for lon, lat in pts if g.contains(Point(lon, lat)))
@@ -125,7 +131,8 @@ for a in sorted(admin, key=lambda x: x["name"]):
         row[f"{key}_share15"] = round(share)
     rows.append(row)
 
-keys = ["mahalle", "nahiye", "area_km2", "population", "pop_density_km2", "pois"]
+keys = ["mahalle", "nahiye", "official_mahalle", "share_of_osm_area_pct",
+        "area_km2", "population", "pop_density_km2", "pois"]
 for key in CLASSES:
     keys += [f"{key}_count", f"{key}_per_km2", f"{key}_per_1000",
              f"{key}_nearest_m", f"{key}_share15"]

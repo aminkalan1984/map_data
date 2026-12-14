@@ -1,0 +1,219 @@
+{
+ "official_mahalle": 21,
+ "population": 489101,
+ "weights": {
+  "walk": 0.15,
+  "green": 0.12,
+  "perm": 0.08,
+  "heat": 0.08,
+  "flood": 0.08,
+  "fault": 0.07,
+  "svc": 0.12,
+  "metro": 0.08,
+  "biz": 0.05,
+  "mix": 0.05,
+  "foot": 0.04,
+  "lit": 0.04,
+  "fire": 0.04
+ },
+ "weight_total": 1.0,
+ "top_livability": [
+  {
+   "mahalle": "تاکسیرانی",
+   "livability_index": 68.6
+  },
+  {
+   "mahalle": "چهارصددستگاه",
+   "livability_index": 60.3
+  },
+  {
+   "mahalle": "شکوفه",
+   "livability_index": 60.2
+  },
+  {
+   "mahalle": "صاحب الزمان",
+   "livability_index": 59.1
+  },
+  {
+   "mahalle": "شاهد",
+   "livability_index": 56.8
+  }
+ ],
+ "bottom_livability": [
+  {
+   "mahalle": "دولاب",
+   "livability_index": 41.4
+  },
+  {
+   "mahalle": "مینا",
+   "livability_index": 40.1
+  },
+  {
+   "mahalle": "ابوذر",
+   "livability_index": 38.6
+  },
+  {
+   "mahalle": "گذر پایین دولاب",
+   "livability_index": 35.5
+  },
+  {
+   "mahalle": "نبی اکرم",
+   "livability_index": 34.1
+  }
+ ],
+ "highest_vulnerability": [
+  {
+   "mahalle": "گذر پایین دولاب",
+   "area_km2": 0.576,
+   "population": 22237,
+   "livability_index": 35.5,
+   "equity_deviation": -15.8,
+   "investment_priority": 1779.0,
+   "vulnerability_index": 85.0,
+   "walk_score": 39.5,
+   "green_m2_per_person": 0.5,
+   "service_beyond_pct_avg": 8.0,
+   "heat_risk": 98.1,
+   "flood_risk": 93.3,
+   "nearest_fault_m": 8451
+  },
+  {
+   "mahalle": "شهدای گمنام",
+   "area_km2": 1.136,
+   "population": 28570,
+   "livability_index": 42.6,
+   "equity_deviation": -7.1,
+   "investment_priority": 2428.0,
+   "vulnerability_index": 78.0,
+   "walk_score": 33.8,
+   "green_m2_per_person": 5.6,
+   "service_beyond_pct_avg": 8.5,
+   "heat_risk": 92.4,
+   "flood_risk": 42.9,
+   "nearest_fault_m": 6302
+  },
+  {
+   "mahalle": "دولاب",
+   "area_km2": 0.634,
+   "population": 25474,
+   "livability_index": 41.4,
+   "equity_deviation": -9.2,
+   "investment_priority": 509.0,
+   "vulnerability_index": 76.7,
+   "walk_score": 33.5,
+   "green_m2_per_person": 1.4,
+   "service_beyond_pct_avg": 2.0,
+   "heat_risk": 98.5,
+   "flood_risk": 41.2,
+   "nearest_fault_m": 8050
+  },
+  {
+   "mahalle": "ابوذر",
+   "area_km2": 1.031,
+   "population": 37422,
+   "livability_index": 38.6,
+   "equity_deviation": -10.5,
+   "investment_priority": 374.0,
+   "vulnerability_index": 70.0,
+   "walk_score": 17.3,
+   "green_m2_per_person": 1.0,
+   "service_beyond_pct_avg": 1.0,
+   "heat_risk": 99.7,
+   "flood_risk": 0.0,
+   "nearest_fault_m": 8082
+  },
+  {
+   "mahalle": "نبی اکرم",
+   "area_km2": 0.611,
+   "population": 31417,
+   "livability_index": 34.1,
+   "equity_deviation": -17.3,
+   "investment_priority": 2566.0,
+   "vulnerability_index": 67.8,
+   "walk_score": 11.7,
+   "green_m2_per_person": 0.0,
+   "service_beyond_pct_avg": 8.2,
+   "heat_risk": 100.0,
+   "flood_risk": 0.0,
+   "nearest_fault_m": 8624
+  }
+ ],
+ "highest_investment_priority": [
+  {
+   "mahalle": "قصرفیروزه",
+   "area_km2": 7.343,
+   "population": 11350,
+   "livability_index": 52.1,
+   "equity_deviation": 1.7,
+   "investment_priority": 5807.0,
+   "vulnerability_index": 33.8,
+   "walk_score": 26.1,
+   "green_m2_per_person": 54.4,
+   "service_beyond_pct_avg": 51.2,
+   "heat_risk": 70.5,
+   "flood_risk": 0.0,
+   "nearest_fault_m": 6827
+  },
+  {
+   "mahalle": "صددستگاه",
+   "area_km2": 0.665,
+   "population": 24744,
+   "livability_index": 47.4,
+   "equity_deviation": -4.3,
+   "investment_priority": 2846.0,
+   "vulnerability_index": 62.8,
+   "walk_score": 41.4,
+   "green_m2_per_person": 0.2,
+   "service_beyond_pct_avg": 11.5,
+   "heat_risk": 99.2,
+   "flood_risk": 0.0,
+   "nearest_fault_m": 9390
+  },
+  {
+   "mahalle": "نبی اکرم",
+   "area_km2": 0.611,
+   "population": 31417,
+   "livability_index": 34.1,
+   "equity_deviation": -17.3,
+   "investment_priority": 2566.0,
+   "vulnerability_index": 67.8,
+   "walk_score": 11.7,
+   "green_m2_per_person": 0.0,
+   "service_beyond_pct_avg": 8.2,
+   "heat_risk": 100.0,
+   "flood_risk": 0.0,
+   "nearest_fault_m": 8624
+  },
+  {
+   "mahalle": "شهدای گمنام",
+   "area_km2": 1.136,
+   "population": 28570,
+   "livability_index": 42.6,
+   "equity_deviation": -7.1,
+   "investment_priority": 2428.0,
+   "vulnerability_index": 78.0,
+   "walk_score": 33.8,
+   "green_m2_per_person": 5.6,
+   "service_beyond_pct_avg": 8.5,
+   "heat_risk": 92.4,
+   "flood_risk": 42.9,
+   "nearest_fault_m": 6302
+  },
+  {
+   "mahalle": "شیوا",
+   "area_km2": 0.545,
+   "population": 24870,
+   "livability_index": 46.2,
+   "equity_deviation": -5.7,
+   "investment_priority": 2238.0,
+   "vulnerability_index": 65.9,
+   "walk_score": 54.5,
+   "green_m2_per_person": 0.4,
+   "service_beyond_pct_avg": 9.0,
+   "heat_risk": 99.5,
+   "flood_risk": 0.0,
+   "nearest_fault_m": 8854
+  }
+ ],
+ "note": "Composite indices are relative to District 14 (min-max normalised). J4 vulnerability uses proxies (heat, flood, fault proximity, low green, low permeability) because census age/household data are not available. Green per person may be empty if region14_green.csv lacks the column."
+}
